@@ -1,0 +1,9 @@
+pbmm2_index
+*.mmi
+*.log
+*.out
+*.err
+slurm-*.out
+*.fa*
+*.fq*
+*.bam
