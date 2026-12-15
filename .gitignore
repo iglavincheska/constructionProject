@@ -1,6 +1,8 @@
 /*
 !/.gitignore
-!/0_assemblies/
-/0_assemblies/*
-!/0_assemblies/1_scripts/
-/0_assemblies/1_scripts/pbmm2_index
+!/HPC_analysis/
+/HPC_analysis/*
+!/HPC_analysis/0_assemblies/
+/HPC_analysis/0_assemblies/*
+!/HPC_analysis/0_assemblies/1_scripts/
+/HPC_analysis/0_assemblies/1_scripts/pbmm2_index
