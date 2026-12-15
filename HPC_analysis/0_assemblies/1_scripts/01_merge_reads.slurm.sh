@@ -11,7 +11,7 @@
 #SBATCH --time=01:00:00
 #SBATCH --output=/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/2_results/logs/01_merge_%A_%a.log
 set -euo pipefail
-source /cluster/scratch/iglavinchesk/WP3/assembly_pipeline/00_config.sh
+source /cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/1_scripts/00_config.sh
 
 i=$SLURM_ARRAY_TASK_ID
 S=$(sample_field "$i" 1); TARS=$(sample_field "$i" 4)
