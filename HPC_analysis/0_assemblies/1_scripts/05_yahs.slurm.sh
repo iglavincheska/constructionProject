@@ -36,6 +36,9 @@ echo "[$(date)] $S  contigs=$P_CTG  Hi-C libraries=${#r1[@]}  enzyme=$ENZ"
 for k in "${!r1[@]}"; do
     r1[$k]=$(abs_hic "${r1[$k]}"); r2[$k]=$(abs_hic "${r2[$k]}")
     [[ -f "${r1[$k]}" && -f "${r2[$k]}" ]] || { echo "ERROR: missing Hi-C pair: ${r1[$k]} / ${r2[$k]}"; exit 1; }
+    r1[$k]=$(stage_to_scratch "${r1[$k]}") || { echo "ERROR: staging failed for ${r1[$k]}"; exit 1; }
+    r2[$k]=$(stage_to_scratch "${r2[$k]}") || { echo "ERROR: staging failed for ${r2[$k]}"; exit 1; }
+    echo "  lib $k: $(basename "${r1[$k]}") + $(basename "${r2[$k]}")"
 done
 if [[ -s "$YAHS_FA" ]]; then echo "[SKIP] $YAHS_FA exists"; exit 0; fi
 

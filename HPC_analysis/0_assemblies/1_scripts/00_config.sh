@@ -16,6 +16,10 @@ HIFIASM_DIR=$WORK/02_hifiasm                   # <s>/<s>.p_ctg.fa
 YAHS_DIR=$WORK/03_yahs                         # <s>/yahs_scaffolds_final.fa
 LOGS=$WORK/logs
 
+# ---- helpers ----------------------------------------------------------------
+for f in "$SCRIPTS"/helpers/*.sh; do
+    [[ -r "$f" ]] && source "$f"
+done
 # ---- references -------------------------------------------------------------
 REF_DIR=/cluster/work/gdc/shared/p958/0_raw_data/2_RNAseq/2_reference_genomes/assemblies
 MITO_REF=/cluster/work/gdc/shared/p958/evolution_assemblies_wip/2_RNAseq/2_reference_genomes/mito/IPO323_mito.fa
