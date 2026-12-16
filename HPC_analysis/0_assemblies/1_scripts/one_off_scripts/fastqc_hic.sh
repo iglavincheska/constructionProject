@@ -23,6 +23,7 @@ OUT="${OUT:-/cluster/scratch/iglavinchesk/WP3/HPC_analysis}"
 QC_DIR="${OUT}/qc/fastqc_hic"
 LIST="fastqc_list.txt"
 COUNTS="${QC_DIR}/read_counts.tsv"
+source /cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/1_scripts/00_config.sh
 
 # ------------------------------------------------------------ helper modes --
 # Build the list of FASTQ files to process. Pass one or more directories;
@@ -64,9 +65,7 @@ fi
 FQ=$(sed -n "${SLURM_ARRAY_TASK_ID}p" "$LIST")
 [[ -n "$FQ" && -e "$FQ" ]] || { echo "no file at line ${SLURM_ARRAY_TASK_ID}" >&2; exit 1; }
 
-module load stack
-source "${GDC_STACK:?set GDC_STACK or edit this line}"
-module load ${QC_MODULES:?set QC_MODULES or edit this line}
+module load stack; source "${GDC_STACK}"; module load ${QC_MODULES}
 fastqc --version
 
 mkdir -p "$QC_DIR"

@@ -44,6 +44,7 @@ YAHS_OPTS=""                  # extra YaHS options (mapping-quality filter -q is
 GDC_STACK=/cluster/project/gdc/shared/stack/GDCstack.sh
 HIFIASM_MODULE=hifiasm/0.25.0
 YAHS_MODULE=yahs/1.2.2
+QC_MODULES=fastqc/0.12.1
 gdc_modules() {   # gdc_modules mod1 mod2 ...
     set +u; source "$GDC_STACK"; module load "$@"; set -u
 }
