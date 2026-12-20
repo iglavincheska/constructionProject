@@ -2,7 +2,8 @@
 !/.gitignore
 !/HPC_analysis/
 /HPC_analysis/*
-!/HPC_analysis/0_assemblies/
+#!/HPC_analysis/0_assemblies/
 /HPC_analysis/0_assemblies/*
-!/HPC_analysis/0_assemblies/1_scripts/
+/HPC_analysis/1_hic/*
+!/HPC_analysis/*/1_scripts/
 /HPC_analysis/0_assemblies/1_scripts/pbmm2_index
