@@ -1,0 +1,3 @@
+# sample	assembly	reads
+IPO323_WT_28C_R3_SC2	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/2_results/filtered/IPO323_WT_28C_R3_SC2_yahs_scaffolds_final.filtered.fa	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/2_results/01_reads/IPO323_WT_28C_R3_SC2.ccs.merged.fastq.gz
+IPO323_WT_R3_SC2	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/2_results/filtered/IPO323_WT_R3_SC2_yahs_scaffolds_final.filtered.fa	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/2_results/01_reads/IPO323_WT_18C_R3_SC2.ccs.merged.fastq.gz

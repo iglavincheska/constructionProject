@@ -17,7 +17,7 @@ YAHS_DIR=$WORK/03_yahs                         # <s>/yahs_scaffolds_final.fa
 LOGS=$WORK/logs
 
 # ---- helpers ----------------------------------------------------------------
-for f in "$SCRIPTS"/helpers/*.sh; do
+for f in "$P"/helpers/*.sh; do
     [[ -r "$f" ]] && source "$f"
 done
 # ---- references -------------------------------------------------------------
@@ -43,9 +43,10 @@ DECONTAM_MARGIN=10
 # Set to "" to reproduce the old runs (hifiasm default -l3).
 HIFIASM_OPTS="-l0"
 YAHS_OPTS=""                  # extra YaHS options (mapping-quality filter -q is 10 by default)
-
+PY_BIN="${SPAN_PY:-/cluster/scratch/iglavinchesk/.conda/envs/WP3/bin/python3}"
 # ---- modules ----------------------------------------------------------------
 GDC_STACK=/cluster/project/gdc/shared/stack/GDCstack.sh
+SPAN_ENV=WP3
 HIFIASM_MODULE=hifiasm/0.25.0
 YAHS_MODULE=yahs/1.2.2
 QC_MODULES=fastqc/0.12.1
