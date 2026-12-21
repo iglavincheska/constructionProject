@@ -5,7 +5,7 @@
 #SBATCH --mem-per-cpu=8G
 # Array: one task per sample x library (tasks/matrix.tsv).
 # hicFindRestSite per enzyme (once per sample) -> hicBuildMatrix at BIN_SIZE
-# for this library -> hicMergeMatrixBins. Libraries are summed in 04_sum.sh.
+# for this library. Coarser resolutions and the library sum are in 04_sum.sh.
 set -euo pipefail
 HIC_SCRIPTS="${HIC_SCRIPTS:-/cluster/scratch/iglavinchesk/WP3/HPC_analysis/1_hic/1_scripts}"
 source "${HIC_SCRIPTS}/00_config.sh"
@@ -16,8 +16,7 @@ T="${SLURM_CPUS_PER_TASK:-8}"
 REF=$(ref_of "$SAMPLE")
 B1=$(lib_bam "$SAMPLE" "$LIB" 1); B2=$(lib_bam "$SAMPLE" "$LIB" 2)
 need "$REF" "$B1" "$B2"
-KB=$((BIN_SIZE / 1000))
-H5=$(lib_h5 "$SAMPLE" "$LIB" "$KB")
+H5=$(lib_h5 "$SAMPLE" "$LIB" "$BIN_SIZE")
 D=$(dirname "$H5"); mkdir -p "$D"
 hicBuildMatrix --version
 
@@ -55,12 +54,6 @@ if [[ ! -s "$H5" ]]; then
         > "$D/hicBuildMatrix.log" 2>&1
     mv "$H5.tmp.h5" "$H5"
 fi
-
-for nb in $MERGE_BINS; do
-    out=$(lib_h5 "$SAMPLE" "$LIB" $(( KB * nb )))
-    [[ -s "$out" ]] && continue
-    hicMergeMatrixBins -m "$H5" -nb "$nb" -o "$out.tmp.h5" && mv "$out.tmp.h5" "$out"
-done
 
 ls -lh "$D"/*.h5
 echo "QC: $D/QC/hicQC.html"

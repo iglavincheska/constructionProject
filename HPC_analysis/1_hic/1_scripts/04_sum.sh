@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=hic_sum
-#SBATCH --time=02:00:00
+#SBATCH --time=00:20:00
 #SBATCH --cpus-per-task=2
-#SBATCH --mem-per-cpu=8G
+#SBATCH --mem-per-cpu=16G
 # Array: one task per sample (tasks/sum.tsv).
-# Sums the per-library matrices at BIN_SIZE into one sample matrix
-# (hicSumMatrices), then hicMergeMatrixBins to the coarser resolutions.
+# 1. per library: hicMergeMatrixBins BIN_SIZE -> RESOLUTIONS (lib*/ folders)
+# 2. hicSumMatrices of the libraries at BIN_SIZE -> sample matrix
+# 3. sample matrix: hicMergeMatrixBins -> RESOLUTIONS
 # Check library concordance (e.g. hicrep SCC on the lib*/ matrices) before
 # trusting the summed matrix.
 set -euo pipefail
@@ -14,13 +15,17 @@ source "${HIC_SCRIPTS}/00_config.sh"
 load_env
 
 SAMPLE="$(pick_task sum "${SLURM_ARRAY_TASK_ID:?}")"
-KB=$((BIN_SIZE / 1000))
-OUT_H5=$(sample_h5 "$SAMPLE" "$KB")
+OUT_H5=$(sample_h5 "$SAMPLE" "$BIN_SIZE")
 mkdir -p "$(dirname "$OUT_H5")"
 
 libs=()
-for (( k=0; k<$(n_libs "$SAMPLE"); k++ )); do libs+=("$(lib_h5 "$SAMPLE" "$k" "$KB")"); done
+for (( k=0; k<$(n_libs "$SAMPLE"); k++ )); do libs+=("$(lib_h5 "$SAMPLE" "$k" "$BIN_SIZE")"); done
 need "${libs[@]}"
+
+for (( k=0; k<${#libs[@]}; k++ )); do
+    echo "[$(date)] $SAMPLE lib$k: coarser resolutions"
+    merge_resolutions "${libs[$k]}" lib_h5 "$SAMPLE" "$k"
+done
 
 if [[ ! -s "$OUT_H5" ]]; then
     if (( ${#libs[@]} == 1 )); then
@@ -34,11 +39,8 @@ if [[ ! -s "$OUT_H5" ]]; then
     mv "$OUT_H5.tmp.h5" "$OUT_H5"
 fi
 
-for nb in $MERGE_BINS; do
-    out=$(sample_h5 "$SAMPLE" $(( KB * nb )))
-    [[ -s "$out" ]] && continue
-    hicMergeMatrixBins -m "$OUT_H5" -nb "$nb" -o "$out.tmp.h5" && mv "$out.tmp.h5" "$out"
-done
+echo "[$(date)] $SAMPLE summed: coarser resolutions"
+merge_resolutions "$OUT_H5" sample_h5 "$SAMPLE"
 
 ls -lh "$(dirname "$OUT_H5")"/*.h5
 echo "[$(date)] done"

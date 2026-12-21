@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=hic_map
-#SBATCH --time=4:00:00
+#SBATCH --time=2:00:00
 #SBATCH --cpus-per-task=12
 #SBATCH --mem-per-cpu=2G
 # Array: one task per sample x library x mate (tasks/map.tsv).

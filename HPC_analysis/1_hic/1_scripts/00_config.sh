@@ -37,12 +37,19 @@ TRIM_STEPS="SLIDINGWINDOW:4:20 MINLEN:50"
 
 # ---- mapping / matrices -----------------------------------------------------
 BWA_HIC_OPTS="-A1 -B4 -E50 -L0"  # HiCExplorer recommendation, mates mapped separately
-BIN_SIZE=500
-MERGE_BINS="1 3 5 10"                # extra matrices at BIN_SIZE x3, x10
+BIN_SIZE=500                     # base resolution in bp (hicBuildMatrix)
+RESOLUTIONS="1000 3000 5000 10000"  # extra matrices in bp; each must be a multiple of BIN_SIZE
 MIN_MAPQ=15                      # hicBuildMatrix default
 
+# ---- plots (05_plot.sh) -----------------------------------------------------
+PLOT_DIR_NAME="4_plots"
+PLOT_GENOME_MIN_RES=5000         # whole-genome maps only at >= this bin size (bp)
+PLOT_MIN_CHROM_LEN=200000        # per-chromosome maps only for sequences >= this (skips small scaffolds)
+PLOT_CMAP="Reds"
+PLOT_DPI=300
 
-mkdir -p "$REF_DIR" "$TRIM_DIR" "$MAP_DIR" "$MAT_DIR" "$QC_DIR" "$LOG_DIR" "$TASK_DIR"
+PLOT_DIR="${OUT}/${PLOT_DIR_NAME}"
+mkdir -p "$REF_DIR" "$TRIM_DIR" "$MAP_DIR" "$MAT_DIR" "$QC_DIR" "$LOG_DIR" "$TASK_DIR" "$PLOT_DIR"
 
 # =============================================================================
 # helpers
@@ -157,9 +164,10 @@ dangling_for() {
 #   map.tsv    sample  lib  mate
 #   matrix.tsv sample  lib
 #   sum.tsv    sample
+#   plot.tsv   sample  resolution_bp
 make_tasklists() {
-    local s k m n
-    : > "$TASK_DIR/trim.tsv"; : > "$TASK_DIR/map.tsv"; : > "$TASK_DIR/matrix.tsv"; : > "$TASK_DIR/sum.tsv"
+    local s k m n r
+    : > "$TASK_DIR/trim.tsv"; : > "$TASK_DIR/map.tsv"; : > "$TASK_DIR/matrix.tsv"; : > "$TASK_DIR/sum.tsv"; : > "$TASK_DIR/plot.tsv"
     for s in $(sample_list); do
         assembly_of "$s" >/dev/null
         n=$(n_libs "$s")
@@ -169,14 +177,42 @@ make_tasklists() {
             printf '%s\t%s\n' "$s" "$k" >> "$TASK_DIR/matrix.tsv"
         done
         printf '%s\n' "$s" >> "$TASK_DIR/sum.tsv"
+        for r in $(all_resolutions); do printf '%s\t%s\n' "$s" "$r" >> "$TASK_DIR/plot.tsv"; done
     done
 }
 
 # standard file names, shared by all steps
 trim_fq()   { echo "${TRIM_DIR}/$1/lib$2_R$3P.fq.gz"; }        # sample lib mate
 lib_bam()   { echo "${MAP_DIR}/$1/$1_lib$2_R$3.bam"; }         # sample lib mate
-lib_h5()    { echo "${MAT_DIR}/$1/lib$2/$1_lib$2_bin$3kb.h5"; } # sample lib kb
-sample_h5() { echo "${MAT_DIR}/$1/$1_bin$2kb.h5"; }            # sample kb
+# bin_label 500 -> 500bp, 3000 -> 3kb, 1500 -> 1500bp
+bin_label() { if (( $1 % 1000 == 0 )); then echo "$(( $1 / 1000 ))kb"; else echo "$1bp"; fi; }
+lib_h5()    { echo "${MAT_DIR}/$1/lib$2/$1_lib$2_bin$(bin_label "$3").h5"; }  # sample lib bp
+sample_h5() { echo "${MAT_DIR}/$1/$1_bin$(bin_label "$2").h5"; }             # sample bp
+
+# BIN_SIZE plus every RESOLUTIONS entry above it, in bp
+all_resolutions() {
+    local r; echo "$BIN_SIZE"
+    for r in $RESOLUTIONS; do (( r > BIN_SIZE )) && echo "$r"; done
+    return 0
+}
+
+# merge_resolutions <base.h5> <name function + args...>
+# Builds every RESOLUTIONS matrix from the BIN_SIZE matrix with hicMergeMatrixBins.
+# Usage: merge_resolutions "$H5" lib_h5 "$SAMPLE" "$LIB"   |   merge_resolutions "$H5" sample_h5 "$SAMPLE"
+merge_resolutions() {
+    local base="$1"; shift
+    local res nb out
+    for res in $RESOLUTIONS; do
+        (( res % BIN_SIZE == 0 )) || die "resolution $res is not a multiple of BIN_SIZE $BIN_SIZE"
+        nb=$(( res / BIN_SIZE ))
+        (( nb > 1 )) || continue                       # same as the base matrix
+        out=$("$@" "$res")
+        [[ "$out" != "$base" ]] || die "output name equals base matrix: $out"
+        if [[ -s "$out" ]]; then echo "  $(bin_label "$res"): exists"; continue; fi
+        echo "  $(bin_label "$res"): merging $nb bins"
+        hicMergeMatrixBins -m "$base" -nb "$nb" -o "$out.tmp.h5" && mv "$out.tmp.h5" "$out"
+    done
+}
 
 # pick_task <list> <index from 1>  -> prints the line
 pick_task() {

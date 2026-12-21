@@ -1,20 +1,22 @@
 #!/usr/bin/env bash
 # submit_hic.sh  --  builds the task lists and submits
-#   trim (sample x lib) -> map (sample x lib x mate) -> matrix (sample x lib) -> sum (sample)
+#   trim (sample x lib) -> map (sample x lib x mate) -> matrix (sample x lib)
+#   -> sum (sample) -> plot (sample x resolution)
 # as chained SLURM arrays (each step waits for ALL tasks of the previous one).
 #
 # Usage:
 #   bash submit_hic.sh            # full pipeline
 #   bash submit_hic.sh map        # start at mapping (trimmed reads exist)
 #   bash submit_hic.sh matrix     # per-library matrices + sum
-#   bash submit_hic.sh sum        # sum only
+#   bash submit_hic.sh sum        # merges + sum + plots
+#   bash submit_hic.sh plot       # plots only
 # Steps whose outputs exist are skipped inside each task, so resubmitting is safe.
 set -euo pipefail
 export HIC_SCRIPTS="${HIC_SCRIPTS:-/cluster/scratch/iglavinchesk/WP3/HPC_analysis/1_hic/1_scripts}"
 source "${HIC_SCRIPTS}/00_config.sh"
 
-STEPS=(trim map matrix sum)
-SCRIPT_OF=([0]=01_trim.sh [1]=02_map.sh [2]=03_matrix.sh [3]=04_sum.sh)
+STEPS=(trim map matrix sum plot)
+SCRIPT_OF=([0]=01_trim.sh [1]=02_map.sh [2]=03_matrix.sh [3]=04_sum.sh [4]=05_plot.sh)
 
 START="${1:-trim}"
 start_i=-1
