@@ -1,0 +1,15 @@
+# Curation edit list - IPO323_WT_18C_R3_SC2
+#
+# PART <object> <part> <scaffold>   <start> <end>   <orient>   1-based inclusive
+# GAP  <object> <part> <length>     <type>  <linkage> <evidence>
+# DROP <scaffold>
+#
+# Scaffolds named here are used ONLY as specified. Everything not named is
+# emitted whole, assigned from the PAF.
+
+# ---------------------------------------------------------------- mt/rDNA
+# rename mt/rDNA scaffolds
+
+RENAME scaffold_19 mt_1
+RENAME scaffold_20 mt_2
+RENAME scaffold_21 rDNA

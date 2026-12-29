@@ -1,0 +1,27 @@
+# Curation edit list - IPO323_WT_18C_R3_SC2
+#
+# PART <object> <part> <scaffold>   <start> <end>   <orient>   1-based inclusive
+# GAP  <object> <part> <length>     <type>  <linkage> <evidence>
+# DROP <scaffold>
+#
+# Scaffolds named here are used ONLY as specified. Everything not named is
+# emitted whole, assigned from the PAF.
+
+# ---------------------------------------------------------------- chr18
+# incomplete loss of chr18 in the parent lines, part of the sequenced population
+# still maps to chrom 18 but with low depth and incomplete coverage > therefore
+# we remove all scaffolds mapping to chr 18
+
+DROP scaffold_21
+DROP scaffold_22
+DROP scaffold_23
+DROP scaffold_24
+DROP scaffold_25
+DROP scaffold_26
+DROP scaffold_27
+
+# ------------------------------------------------------------ telomeres
+# one scaffold fails to assemble to chr 5 telomere, theres no spanning reads
+# i keep it cause otherwise the reads would map elsewhere and increase depth
+
+#DROP  5   3   scaffold_28     1    23240   -

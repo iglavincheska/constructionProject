@@ -1,0 +1,22 @@
+# Curation edit list - IPO323_WT_18C_R3_SC2
+#
+# PART <object> <part> <scaffold>   <start> <end>   <orient>   1-based inclusive
+# GAP  <object> <part> <length>     <type>  <linkage> <evidence>
+# DROP <scaffold>
+#
+# Scaffolds named here are used ONLY as specified. Everything not named is
+# emitted whole, assigned from the PAF.
+
+# ------------------------------------------------------------ mtDNA/rDNA
+# rename mt/rDNA scaffolds
+
+RENAME scaffold_18 mt_1
+RENAME scaffold_21 mt_2
+RENAME scaffold_19 rDNA
+
+# ------------------------------------------------------------ der 12_2
+# Parts of chrom 12 and chrom 2 are duplicated and joined. This scaffold is 
+# the region where the two sections join.
+
+RENAME scaffold_20 der12_2
+

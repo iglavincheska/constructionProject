@@ -1,0 +1,150 @@
+# Curation edit list - IPO323_WT_18C_R3_SC2
+#
+# PART <object> <part> <scaffold>   <start> <end>   <orient>   1-based inclusive
+# GAP  <object> <part> <length>     <type>  <linkage> <evidence>
+# DROP <scaffold>
+#
+# Scaffolds named here are used ONLY as specified. Everything not named is
+# emitted whole, assigned from the PAF.
+
+# ---------------------------------------------------------------- chr6
+# scaffold_22's first 1,339 bp is chr6's 5' terminus (strand -, NM:i:0),
+# abutting scaffold_6's start at 6:1,339 exactly.
+#PART  6   1   scaffold_22       1     1339   -
+#PART  6   2   scaffold_6        1   441174   +
+# scaffold_24 trimmed to the span scaffold_6 cannot cover (6:441,711-455,407),
+# carrying the full-length fam_1058 insertion. Seams abut exactly.
+#PART  6   3   scaffold_24    7674    26973   +
+#PART  6   4   scaffold_6   452594  2674100   +
+# Discarded with the trim: scaffold_6:441,175-452,593. Its first 42 bp are
+# copy 1's tail (junction at scaffold_6:441,216 = object 442,555, matching the
+# read-derived junction exactly); 441,217-452,000 is copy 2's opening, 10,784
+# bp at 100% identity to copy 1 (NM:i:0); the last 593 bp are the 100 bp YaHS
+# gap and a 493 bp element fragment. So copy 2 is identical to copy 1 over the
+# ~10% of the unit that was assembled, which supports writing the expansion
+# below as an exact repeat should it be applied.
+
+# ---------------------------------------------------------------- chr6
+# scaffold_22's first 1,339 bp is chr6's 5' terminus (strand -, NM:i:0),
+# abutting scaffold_6's start at 6:1,339 exactly.
+PART  6   1   scaffold_22       1     1339   -
+#PART  6   2   scaffold_6        1   441174   +
+# scaffold_24 trimmed to the span scaffold_6 cannot cover (6:441,711-455,407),
+# carrying the full-length fam_1058 insertion. Seams abut exactly.
+#PART  6   3   scaffold_24    7674    26973   +
+#PART  6   4   scaffold_6   452594  2674100   +
+#
+# COLLAPSED TANDEM DUPLICATION 6:339,709-442,555 (102,847 bp)
+# Depth 66.8 over 339,762-442,488 vs 34.3 baseline = 1.95x, continuous, no
+# internal steps. 34 reads at the right boundary carry supplementary
+# alignments starting at exactly 339,709, all MAPQ 60; 33 of them end at
+# 442,555 (one at 442,540, end-trimming). So the junction is 442,555->339,709
+# at base resolution, and the two independent methods agree to ~60 bp at each
+# edge. 34 junction reads at ~34x is one coverage-depth, i.e. a single
+# junction: two copies, not three, matching the 1.95x.
+# The right breakpoint falls 42 bp into the scaffold_24 piece, on the
+# scaffold_6/scaffold_24 seam - hifiasm broke scaffold_6 there because of this
+# junction, so the assembly break and the duplication boundary are one feature.
+#
+# Currently emitted collapsed (one copy). To expand to the two copies the
+# reads support, replace parts 2-4 above with:
+PART  6   2   scaffold_6        1   441174   +
+PART  6   3   scaffold_24    7674     7715   +   end of copy 1
+PART  6   4   scaffold_6   338370   441174   +   copy 2 begins
+PART  6   5   scaffold_24    7674     7715   +   copy 2 ends
+PART  6   6   scaffold_24    7716    26973   +   resume
+PART  6   7   scaffold_6   452594  2674100   +
+# Object length 2,683,320 -> 2,786,167 (+102,847).
+# NOT APPLIED: expansion writes copy 2 as identical to copy 1, which asserts
+# something untested. The 34 junction reads carry both copies' sequence and
+# are the material for measuring divergence first.
+
+# ---------------------------------------------------------------- mt
+# scaffold_22 is a circular concatemer: 70,663 bp for a 43,963 bp genome.
+# 17,055-61,001 is the single complete copy.
+PART  mt  1   scaffold_22   17055    61001   +
+
+# ---------------------------------------------------------------- chr7
+# incorrectly split, spanning reads support the join. Fill in the two
+# fragment names, their orientations, and whether they abut or need a gap:
+PART  7   1   scaffold_10       1  1688035   +
+PART  7   2   scaffold_14       1   980454   -
+
+# ---------------------------------------------------------------- deletions
+# Redundant with scaffold_6 (6:666,786-679,805, one continuous alignment),
+# reference depth 30.7 = 1.0x, so the genome has one copy and the assembly
+# two. Its unique 835 bp is a family_148 LINE with no read support at either
+# junction (0 and 1 spanning reads).
+DROP  scaffold_29
+
+# ---------------------------------------------------------------- kept as-is
+# Not listed, so emitted whole and assigned from the PAF:
+#   scaffold_23  2nd copy of a novel chr4 duplication (69.1x = 2 copies)
+#   scaffold_25  2nd copy of two novel chr11 duplications (65.9x, 61.7x)
+#   scaffold_26/27/28  rDNA, 9 copies of 7:1,676,351-1,692,190, unplaceable
+#   all chromosome-scale scaffolds
+
+RENAME scaffold_26 rDNA_1
+RENAME scaffold_27 rDNA_2
+RENAME scaffold_28 rDNA_3
+
+# ============================================================================
+# chr1 1.95-2.28 Mb  -  relocate ptg000001c and expand the collapsed core
+# ----------------------------------------------------------------------------
+# DNA structure established 2026-12-28:
+#   ref 1,947,071-1,989,786 (42,716 bp) duplicated in tandem, with
+#   63,418 bp of ref 2,160,062-2,223,480 inserted INVERTED between the copies.
+#   ref 2,160,062-2,223,480 remains intact at its own position.
+#   Insert length 42,716 + 63,418 = 106,134 == ptg000001c (106,132 bp).
+#
+# Evidence:
+#   junction ref 1,989,786 -> 2,223,480   obj 2,172,775/6   24 reads, 0 bp MH
+#   junction ref 2,160,062 -> 1,947,071   obj 2,236,193/2   25 reads, 1 bp MH
+#   42 kb -> 536 bp ancestral contiguity  obj 1,991,674     43 reads (+27 split)
+#   upstream flank -> 42 kb               obj 1,949,495     28 reads
+#   YaHS gap 1 (A-fwd <-> 536 bp)   0 reads, contradicted
+#   YaHS gap 2 (42 kb <-> B-fwd)    0 reads, contradicted
+#   copy numbers vs 63.6 two-copy reference: 42 kb 2/2, 536 bp 2/2,
+#     region A 2/2, region B 2/2, core 44.2 kb 2 DNA / 1 asm
+#
+# CAVEAT: which 42 kb copy carries the [536 bp][inverted] continuation is not
+#   resolvable from HiFi - the 19 clips at obj 2,172,240 map at full identity
+#   and MAPQ 0 to both 1,991,674 and 2,278,371. The placement below follows the
+#   junction chain, not a spanning read. Confirm with Hi-C before publication.
+#
+# CAVEAT: the core expansion writes the same sequence twice. The ancestral and
+#   inverted copies are reverse complements, so no assembler can separate them
+#   and any sequence differences between the two copies are lost.
+# ============================================================================
+PART  1   1   scaffold_1         1   1992210   +
+PART  1   2   scaffold_1   2172776   2236192   +   inverted block, 63,417 bp
+PART  1   3   scaffold_1   2236193   2278371   +   42 kb copy 2
+PART  1   4   scaffold_1   2172240   2172775   +   536 bp copy 2
+PART  1   5   scaffold_1   1992211   2172139   +   rest of part1, incl A-fwd
+PART  1   6   scaffold_1   2182349   2226556   -   core, FORWARD - expanded from collapse
+PART  1   7   scaffold_1   2278472   6296872   +   part5, from B-fwd
+# ---------------------------------------------------------------- chr11
+# YaHS wrote the same sequence twice at each of its two gaps on this object,
+# butting contig ends that overlap by a shared repeat without collapsing it.
+#
+# Gap at 11:1,088,406-1,088,505 - ptg000022l ends with a ~9.2 kb segment and
+# ptg000018l begins with the same segment. Outer boundaries are real (18 and
+# 10 reads, MAPQ 60); the gap boundary has 0 spanning reads, but so would a
+# real junction across 100 Ns, so that 0 is not itself evidence. Reference
+# depth 61.7 vs 31.1 baseline = 1.98x: two copies in the genome, three in the
+# assembly (two here plus scaffold_25).
+# Removes 11:1,088,406-1,098,046 = 9,641 bp, the gap included.
+#
+# Gap at 11:996,864-996,963 - ptg000016l ends with a ~10.3 kb unit and
+# ptg000022l begins with the same unit at NM:i:0. Self depth 19.3 and 24.8
+# over the two copies, 34.3 baseline, 3 assembly copies = 1.9 genomic copies.
+# A synthetic junction joining the two copies without the Ns carries 159 reads
+# at MAPQ 60 and coverage 44 at the join, yet not one read aligns through it
+# unclipped - the tandem pair is not in the DNA.
+# Removes 11:996,864-1,007,988 = 11,125 bp, the gap included.
+#
+# Both removals delete the downstream copy, so the upstream one serves as the
+# single copy and the contigs abut directly - no GAP rows.
+PART  11  1   scaffold_12   649607  1645599   -
+PART  11  2   scaffold_12   558137   637611   -
+PART  11  3   scaffold_12        1   547553   -
