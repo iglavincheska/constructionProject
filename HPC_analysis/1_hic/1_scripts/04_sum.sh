@@ -2,7 +2,7 @@
 #SBATCH --job-name=hic_sum
 #SBATCH --time=00:20:00
 #SBATCH --cpus-per-task=2
-#SBATCH --mem-per-cpu=16G
+#SBATCH --mem-per-cpu=2G
 # Array: one task per sample (tasks/sum.tsv).
 # 1. per library: hicMergeMatrixBins BIN_SIZE -> RESOLUTIONS (lib*/ folders)
 # 2. hicSumMatrices of the libraries at BIN_SIZE -> sample matrix

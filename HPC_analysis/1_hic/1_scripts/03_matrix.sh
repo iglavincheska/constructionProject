@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=hic_matrix
-#SBATCH --time=12:00:00
-#SBATCH --cpus-per-task=8
-#SBATCH --mem-per-cpu=8G
+#SBATCH --time=01:00:00
+#SBATCH --cpus-per-task=4
+#SBATCH --mem-per-cpu=4G
 # Array: one task per sample x library (tasks/matrix.tsv).
 # hicFindRestSite per enzyme (once per sample) -> hicBuildMatrix at BIN_SIZE
 # for this library. Coarser resolutions and the library sum are in 04_sum.sh.

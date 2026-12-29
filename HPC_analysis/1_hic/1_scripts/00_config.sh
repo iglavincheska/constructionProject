@@ -7,13 +7,15 @@
 # ---- paths ------------------------------------------------------------------
 WP3="${HIC_WP3:-/cluster/scratch/iglavinchesk/WP3/HPC_analysis}"
 HIC_SCRIPTS="${HIC_SCRIPTS:-${WP3}/1_hic/1_scripts}"
-OUT="${HIC_OUT:-${WP3}/1_hic/2_results}"
+OUT="${HIC_OUT:-${WP3}/1_hic/2_results2self}"
 SAMPLES_TSV="${HIC_SCRIPTS}/samples_hic.tsv"
 RAW_DIR="${WP3}/0_raw_data"
-ASM_DIR="${WP3}/0_assemblies/2_results/filtered"
+ASM_DIR="${WP3}/0_assemblies/2_results/12_final_v2"
 
 REF_DIR="${OUT}/0_ref"          # per-sample symlinked assembly + bwa index + restriction sites
+REF_DIR=/cluster/scratch/iglavinchesk/WP3/HPC_analysis/1_hic/2_results/0_ref
 TRIM_DIR="${OUT}/1_trim"
+TRIM_DIR=/cluster/scratch/iglavinchesk/WP3/HPC_analysis/1_hic/2_results/1_trim
 MAP_DIR="${OUT}/2_map"
 MAT_DIR="${OUT}/3_matrices"
 QC_DIR="${OUT}/qc"
@@ -44,8 +46,14 @@ MIN_MAPQ=15                      # hicBuildMatrix default
 # ---- plots (05_plot.sh) -----------------------------------------------------
 PLOT_DIR_NAME="4_plots"
 PLOT_GENOME_MIN_RES=5000         # whole-genome maps only at >= this bin size (bp)
+PLOT_CHROM_MAX_RES=10000         # per-chromosome panel only at <= this bin size (bp)
 PLOT_MIN_CHROM_LEN=200000        # per-chromosome maps only for sequences >= this (skips small scaffolds)
 PLOT_CMAP="Reds"
+# Chromosome pairs to plot, space-separated, each "A,B". Names as in the
+# assembly (.fai); a side may be a region "chr:start-end". Pairs whose
+# chromosomes are missing from a sample's assembly are skipped with a warning.
+#   e.g. PLOT_PAIRS="chr_6,chr_14 chr_2,chr_12 chr_1:1-500000,chr_7"
+PLOT_PAIRS="7,18"
 PLOT_DPI=300
 
 PLOT_DIR="${OUT}/${PLOT_DIR_NAME}"
