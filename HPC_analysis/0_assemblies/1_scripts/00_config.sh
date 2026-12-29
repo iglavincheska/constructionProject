@@ -5,10 +5,10 @@
 # =============================================================================
 
 # ---- paths ------------------------------------------------------------------
-BASE=/cluster/scratch/iglavinchesk/WP3/HPC_analysis
-P=/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/1_scripts                 # this folder
+BASE=/cluster/scratch/iglavinchesk/WP3/HPC_analysis # should point to HPC_analysis directory
+P=${BASE}/0_assemblies/1_scripts
 SAMPLES_TSV=$P/samples.tsv
-PACBIO_DIR=$BASE/0_assemblies/0_data/pacbio    # *_clean.tar archives (col 4 is relative to this)
+PACBIO_DIR=$BASE/0_assemblies/0_data/pacbio    # *_clean.tar archives (col 4 in samples.tsv is relative to this)
 HIC_RAW_DIR=$BASE/0_raw_data                   # new Hi-C deliveries (relative paths in col 6/7)
 WORK=$BASE/0_assemblies/2_results
 READS_DIR=$WORK/01_reads                       # <s>.ccs.merged.fastq.gz, <s>.decontam.fastq.gz
@@ -21,18 +21,18 @@ for f in "$P"/helpers/*.sh; do
     [[ -r "$f" ]] && source "$f"
 done
 # ---- references -------------------------------------------------------------
-REF_DIR=/cluster/work/gdc/shared/p958/0_raw_data/2_RNAseq/2_reference_genomes/assemblies
-MITO_REF=/cluster/work/gdc/shared/p958/evolution_assemblies_wip/2_RNAseq/2_reference_genomes/mito/IPO323_mito.fa
+REF_DIR=/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/0_data/references
+MITO_REF=${REF_DIR}/IPO323_mito.fa
 ref_of() {   # strain -> reference FASTA
     case "$1" in
-        IPO323)  echo "$REF_DIR/Zymoseptoria_tritici.MG2.dna.toplevel.mt+.fa" ;;
-        IR0126B) echo "$REF_DIR/IR01_26b.fa" ;;
+        IPO323)  echo "$REF_DIR/IPO323.fa" ;;
+        IR0126B) echo "$REF_DIR/IR0126B_wchr22_+mt.fa" ;;
         *) echo "ERROR: no reference for strain '$1'" >&2; return 1 ;;
     esac
 }
 
 # ---- decontamination (step 03; samples with decontam=yes in samples.tsv) -----
-# Target = the sample's own strain reference (ref_of <strain>); contaminant = IPO323.
+# Target = the sample's own strain reference (ref_of <strain>)
 DECONTAM_CONTAM=IPO323
 DECONTAM_MIN_MAPQ=20
 DECONTAM_MARGIN=10
@@ -40,11 +40,15 @@ DECONTAM_MARGIN=10
 # ---- tool options -----------------------------------------------------------
 # -l0 disables hifiasm's duplicate purging. Z. tritici is haploid, so there are no
 # haplotigs to purge, and purging can drop real duplicated/accessory sequence.
-# Set to "" to reproduce the old runs (hifiasm default -l3).
 HIFIASM_OPTS="-l0"
 YAHS_OPTS=""                  # extra YaHS options (mapping-quality filter -q is 10 by default)
-PY_BIN="${SPAN_PY:-/cluster/scratch/iglavinchesk/.conda/envs/WP3/bin/python3}"
+PY_BIN="${SPAN_PY:-/cluster/scratch/iglavinchesk/.conda/envs/WP3/bin/python3}" ## With the cluster I have to specify environment python, otherwise it defaults to base.
 # ---- modules ----------------------------------------------------------------
+
+## OBVIOUSLY, this is made to run on a specific cluster with pre-loaded packages.
+## Here using Euler ETH cluster, with GDC (Genetic Diversity Center) support. 
+## If need to reuse you can also point to environment with required packages.
+
 GDC_STACK=/cluster/project/gdc/shared/stack/GDCstack.sh
 SPAN_ENV=WP3
 HIFIASM_MODULE=hifiasm/0.25.0

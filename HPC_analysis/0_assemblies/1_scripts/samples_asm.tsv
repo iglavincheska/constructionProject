@@ -1,0 +1,8 @@
+#sample	assembly_fasta	reference
+IPO323_WT_parent	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/0_data/yahs_scaffolds/IPO323_WT_parent_yahs_scaffolds_final.fa	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/0_data/references/IPO323.fa
+IR0126B_WT_parent	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/0_data/yahs_scaffolds/IR0126B_WT_parent_yahs_scaffolds_final.fa	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/0_data/references/IR0126B_wchr22_+mt.fa
+IPO323_WT_18C_R3_SC2	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/0_data/yahs_scaffolds/IPO323_WT_R3_SC2_yahs_scaffolds_final.fa	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/0_data/references/IPO323.fa
+IPO323_WT_28C_R3_SC2	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/0_data/yahs_scaffolds/IPO323_WT_28C_R3_SC2_yahs_scaffolds_final.fa	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/0_data/references/IPO323.fa
+IPO323_dim2_18C_R2_SC1	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/0_data/yahs_scaffolds/IPO323+dim2_R2_SC1_yahs_scaffolds_final.fa	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/0_data/references/IPO323.fa
+IR0126B_WT_18C_R2_SC2	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/0_data/yahs_scaffolds/IR0126B_WT_R2_SC2_yahs_scaffolds_final.fa	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/0_data/references/IR0126B_wchr22_+mt.fa
+IR0126B_dim2_18C_R2_SC3	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/0_data/yahs_scaffolds/IR0126B-dim2_R2_SC3_yahs_scaffolds_final.fa	/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/0_data/references/IR0126B_wchr22_+mt.fa

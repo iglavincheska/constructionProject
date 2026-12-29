@@ -36,7 +36,7 @@
 # =============================================================================
 #SBATCH --job-name=07_flags
 #SBATCH --cpus-per-task=1
-#SBATCH --mem-per-cpu=4G
+#SBATCH --mem-per-cpu=2G
 #SBATCH --time=00:10:00
 #SBATCH --output=/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/2_results/logs/07_flags_%A_%a.log
 
@@ -62,7 +62,7 @@ PY_MERGE="$HELPER_DIR/merge_flagged.py"
 BIN_SIZES="${BIN_SIZES:-10 1000 5000}"
 MAPQ="${MAPQ:-1}"
 MIN_DEPTH_FRACTION="${MIN_DEPTH_FRACTION:-0.25}"
-DUP_RATIO="${DUP_RATIO:-1.8}"
+DUP_RATIO="${DUP_RATIO:-1.75}"
 EDGE_BINS="${EDGE_BINS:-1}"
 MIN_N="${MIN_N:-10}"
 MERGE_GAP="${MERGE_GAP:-0}"
