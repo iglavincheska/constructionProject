@@ -20,10 +20,10 @@ REARR_SAMPLE_TABLE="${REARR_SAMPLE_TABLE:-$BASE/1_hic/1_scripts/samples_hic.tsv}
 # Curated assemblies, i.e. the output of 11_finalize_assemblies.sh. These must
 # be the curated ones: the pre-curation assemblies carry the fake-linker
 # artifacts, which are 140 kb and 147 kb and so land above MIN_SIZE.
-ASM_DIR="${ASM_DIR:-$BASE/0_assemblies/2_results/10_final}"
+ASM_DIR="${ASM_DIR:-$BASE/0_raw_data/final_asm}"
 
 # Published references, used only for the parents themselves.
-REF_DIR="${REF_DIR:-$BASE/2_rearrangements/0_data/references}"
+REF_DIR="${REF_DIR:-$BASE/0_raw_data/references}"
 
 # Reads mapped to each sample's OWN assembly: <sample>.bam, as produced by
 # 18_check_final.sh. 04_support.sh reads these.

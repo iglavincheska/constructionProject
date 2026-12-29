@@ -8,10 +8,10 @@
 BASE=/cluster/scratch/iglavinchesk/WP3/HPC_analysis # should point to HPC_analysis directory
 P=${BASE}/0_assemblies/1_scripts
 SAMPLES_TSV=$P/samples.tsv
-PACBIO_DIR=$BASE/0_assemblies/0_data/pacbio    # *_clean.tar archives (col 4 in samples.tsv is relative to this)
-HIC_RAW_DIR=$BASE/0_raw_data                   # new Hi-C deliveries (relative paths in col 6/7)
+PACBIO_DIR=$BASE/0_raw_data/pacbio    # *_clean.tar archives (col 4 in samples.tsv is relative to this)
+HIC_RAW_DIR=$BASE/0_raw_data/hic                   # new Hi-C deliveries (relative paths in col 6/7)
 WORK=$BASE/0_assemblies/2_results
-READS_DIR=$WORK/01_reads                       # <s>.ccs.merged.fastq.gz, <s>.decontam.fastq.gz
+READS_DIR=$BASE/0_raw_data/pacbio/reads                      # <s>.ccs.merged.fastq.gz, <s>.decontam.fastq.gz
 HIFIASM_DIR=$WORK/02_hifiasm                   # <s>/<s>.p_ctg.fa
 YAHS_DIR=$WORK/03_yahs                         # <s>/yahs_scaffolds_final.fa
 LOGS=$WORK/logs
@@ -21,7 +21,7 @@ for f in "$P"/helpers/*.sh; do
     [[ -r "$f" ]] && source "$f"
 done
 # ---- references -------------------------------------------------------------
-REF_DIR=/cluster/scratch/iglavinchesk/WP3/HPC_analysis/0_assemblies/0_data/references
+REF_DIR=$BASE/0_raw_data/references
 MITO_REF=${REF_DIR}/IPO323_mito.fa
 ref_of() {   # strain -> reference FASTA
     case "$1" in
