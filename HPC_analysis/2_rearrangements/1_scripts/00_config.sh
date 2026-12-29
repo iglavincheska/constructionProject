@@ -23,7 +23,7 @@ REARR_SAMPLE_TABLE="${REARR_SAMPLE_TABLE:-$BASE/1_hic/1_scripts/samples_hic.tsv}
 ASM_DIR="${ASM_DIR:-$BASE/0_assemblies/2_results/10_final}"
 
 # Published references, used only for the parents themselves.
-REF_DIR="${REF_DIR:-$BASE/3_rearrangements/0_data/references}"
+REF_DIR="${REF_DIR:-$BASE/2_rearrangements/0_data/references}"
 
 # Reads mapped to each sample's OWN assembly: <sample>.bam, as produced by
 # 18_check_final.sh. 04_support.sh reads these.
@@ -59,7 +59,7 @@ LOW_RATIO="${LOW_RATIO:-0.60}"
 HIGH_RATIO="${HIGH_RATIO:-1.60}"
 
 # --- outputs --------------------------------------------------------------
-RESULTS_DIR="${RESULTS_DIR:-$BASE/3_rearrangements/2_results}"
+RESULTS_DIR="${RESULTS_DIR:-$BASE/2_rearrangements/2_results}"
 REARR_OUT="${REARR_OUT:-$RESULTS_DIR}"
 HELPERS="${HELPERS:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/helpers}"
 
