@@ -28,7 +28,7 @@ ASM_DIR="${ASM_DIR:-$BASE/0_assemblies/0_data/yahs_scaffolds}"
 REF_DIR=$BASE/0_assemblies/0_data/references
 PAF_DIR="${PAF_DIR:-$WORK/06_paf_vcf}"
 OUT_DIR="${OUT_DIR:-$WORK/09_oriented}"
-MIN_LEN="${MIN_LEN:-100000}"
+MIN_LEN="${MIN_LEN:-10}" #keep everything!
 THREADS="${THREADS:-8}"
 
 # mt is KEPT by default here, unlike the script's own default.  A mapping
